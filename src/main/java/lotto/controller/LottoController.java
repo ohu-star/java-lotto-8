@@ -1,13 +1,19 @@
 package lotto.controller;
 
+import lotto.Lotto;
 import lotto.util.InputValidator;
 import lotto.view.InputView;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class LottoController {
 
     public void run() {
         int amount = readValidAmount();
-        //TODO: 입력값 검증
+        int count = amount / 1000;
+
+        List<Lotto> lottos = createLottos(count);
     }
 
     public int readValidAmount() {
@@ -20,5 +26,13 @@ public class LottoController {
         }
 
         return 0;
+    }
+
+    public List<Lotto> createLottos(int count) {
+        List<Lotto> lottos = new ArrayList<>();
+        for (int i = 0; i < count; i++) {
+            lottos.add(Lotto.createRandomLotto());
+        }
+        return lottos;
     }
 }
