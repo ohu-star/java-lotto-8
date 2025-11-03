@@ -1,6 +1,7 @@
 package lotto.controller;
 
 import lotto.Lotto;
+import lotto.domain.LottoResult;
 import lotto.util.InputValidator;
 import lotto.view.InputView;
 import lotto.view.OutputView;
@@ -21,6 +22,8 @@ public class LottoController {
 
         Lotto winningLotto = readWinningLotto();
         int bonusNumber = readBonusNumber(winningLotto);
+
+        calculateResult(lottos, winningLotto, bonusNumber);
     }
 
     public int readValidAmount() {
@@ -64,5 +67,9 @@ public class LottoController {
             lottos.add(Lotto.createRandomLotto());
         }
         return lottos;
+    }
+
+    private void calculateResult(List<Lotto> lottos, Lotto winningLotto, int bonusNumber) {
+        LottoResult lottoResult = new LottoResult(lottos, winningLotto, bonusNumber);
     }
 }
