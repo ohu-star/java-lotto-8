@@ -42,4 +42,8 @@ public class OutputView {
                     results.getOrDefault(rank, 0));
         }
     }
+
+    public static void printRate(double profitRate) {
+        System.out.printf("총 수익률은 %.1f%%입니다.%n", profitRate);
+    }
 }

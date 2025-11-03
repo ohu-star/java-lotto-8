@@ -23,7 +23,7 @@ public class LottoController {
         Lotto winningLotto = readWinningLotto();
         int bonusNumber = readBonusNumber(winningLotto);
 
-        calculateResult(lottos, winningLotto, bonusNumber);
+        calculateResult(lottos, winningLotto, bonusNumber, amount);
     }
 
     public int readValidAmount() {
@@ -69,8 +69,12 @@ public class LottoController {
         return lottos;
     }
 
-    private void calculateResult(List<Lotto> lottos, Lotto winningLotto, int bonusNumber) {
+    private void calculateResult(List<Lotto> lottos, Lotto winningLotto, int bonusNumber, int amount) {
         LottoResult lottoResult = new LottoResult(lottos, winningLotto, bonusNumber);
         OutputView.printStatistics(lottoResult);
+
+        long totalPrize = lottoResult.calculateTotalPrize();
+        double profitRate = ((double) totalPrize / amount) * 100;
+        OutputView.printRate(profitRate);
     }
 }

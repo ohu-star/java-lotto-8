@@ -32,4 +32,10 @@ public class LottoResult {
     public Map<Rank, Integer> getResult() {
         return result;
     }
+
+    public long calculateTotalPrize() {
+        return result.entrySet().stream()
+                .mapToLong(entry -> entry.getKey().getPrize() * entry.getValue())
+                .sum();
+    }
 }
