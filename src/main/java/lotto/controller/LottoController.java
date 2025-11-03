@@ -27,38 +27,39 @@ public class LottoController {
     }
 
     public int readValidAmount() {
-        try {
-            int amount = InputView.readAmount();
-            InputValidator.validateInputAmount(amount);
-            return amount;
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
+        while (true) {
+            try {
+                int amount = InputView.readAmount();
+                InputValidator.validateInputAmount(amount);
+                return amount;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
         }
-
-        return 0;
     }
 
     private Lotto readWinningLotto() {
-        try {
-            List<Integer> numbers = InputView.readWinningNumbers();
-            InputValidator.validateWinningNumbers(numbers);
-            return new Lotto(numbers);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
+        while (true) {
+            try {
+                List<Integer> numbers = InputView.readWinningNumbers();
+                InputValidator.validateWinningNumbers(numbers);
+                return new Lotto(numbers);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
         }
-        return null;
     }
 
     private int readBonusNumber(Lotto winningLotto) {
-        try {
-            int bonusNumber = InputView.readBonusNumber();
-            InputValidator.validateBonusNumber(bonusNumber, winningLotto);
-            return bonusNumber;
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
+        while (true) {
+            try {
+                int bonusNumber = InputView.readBonusNumber();
+                InputValidator.validateBonusNumber(bonusNumber, winningLotto);
+                return bonusNumber;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
         }
-
-        return 0;
     }
 
     public List<Lotto> createLottos(int count) {
