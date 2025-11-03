@@ -71,5 +71,6 @@ public class LottoController {
 
     private void calculateResult(List<Lotto> lottos, Lotto winningLotto, int bonusNumber) {
         LottoResult lottoResult = new LottoResult(lottos, winningLotto, bonusNumber);
+        OutputView.printStatistics(lottoResult);
     }
 }

@@ -23,15 +23,23 @@ public class OutputView {
     }
 
     public static void printStatistics(LottoResult lottoResult) {
+        printHeader();
+        printRanks(lottoResult.getResult());
+    }
+
+    private static void printHeader() {
         System.out.println("당첨 통계");
         System.out.println("---");
-        for (Map.Entry<Rank, Integer> entry : lottoResult.getResult().entrySet()) {
-            if (entry.getKey() == Rank.NONE) continue;
+    }
+
+    private static void printRanks(Map<Rank, Integer> results) {
+        for (Rank rank : Rank.values()) {
+            if (rank == Rank.NONE) continue;
             System.out.printf("%d개 일치%s (%s원) - %d개%n",
-                    entry.getKey().ordinal() == 1 ? 5 : entry.getKey().ordinal() + 3,
-                    entry.getKey() == Rank.SECOND ? ", 보너스 볼 일치" : "",
-                    String.format("%,d", entry.getKey().getPrize()),
-                    entry.getValue());
+                    rank.getMatchCount(),
+                    rank == Rank.SECOND ? ", 보너스 볼 일치" : "",
+                    String.format("%,d", rank.getPrize()),
+                    results.getOrDefault(rank, 0));
         }
     }
 }
