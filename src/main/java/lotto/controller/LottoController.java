@@ -18,6 +18,9 @@ public class LottoController {
 
         OutputView.printPurchaseCount(count);
         OutputView.printLottos(lottos);
+
+        Lotto winningLotto = readWinningLotto();
+        System.out.println(winningLotto);
     }
 
     public int readValidAmount() {
@@ -30,6 +33,17 @@ public class LottoController {
         }
 
         return 0;
+    }
+
+    private Lotto readWinningLotto() {
+            try {
+                List<Integer> numbers = InputView.readWinningNumbers();
+                InputValidator.validateWinningNumbers(numbers);
+                return new Lotto(numbers);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        return null;
     }
 
     public List<Lotto> createLottos(int count) {
