@@ -1,5 +1,7 @@
 package lotto.util;
 
+import lotto.Lotto;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -19,8 +21,13 @@ public class InputValidator {
 
     public static void validateWinningNumbers(List<Integer> numbers) {
         validateSize(numbers);
-        validateRange(numbers);
+        validateRangeList(numbers);
         validateDuplicate(numbers);
+    }
+
+    public static void validateBonusNumber(int bonusNumber, Lotto winningLotto) {
+        validateRange(bonusNumber);
+        validateNotInWinningNumbers(bonusNumber, winningLotto.getNumbers());
     }
 
     private static void validateSize(List<Integer> numbers) {
@@ -29,11 +36,15 @@ public class InputValidator {
         }
     }
 
-    private static void validateRange(List<Integer> numbers) {
+    private static void validateRangeList(List<Integer> numbers) {
         for (int number : numbers) {
-            if (number < 1 || number > 45) {
-                throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
-            }
+            validateRange(number);
+        }
+    }
+
+    private static void validateRange(int number) {
+        if (number < 1 || number > 45) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
         }
     }
 
@@ -44,4 +55,9 @@ public class InputValidator {
         }
     }
 
+    private static void validateNotInWinningNumbers(int bonusNumber, List<Integer> winningNumbers) {
+        if (winningNumbers.contains(bonusNumber)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+        }
+    }
 }
