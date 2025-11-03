@@ -3,6 +3,7 @@ package lotto.controller;
 import lotto.Lotto;
 import lotto.util.InputValidator;
 import lotto.view.InputView;
+import lotto.view.OutputView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +15,9 @@ public class LottoController {
         int count = amount / 1000;
 
         List<Lotto> lottos = createLottos(count);
+
+        OutputView.printPurchaseCount(count);
+        OutputView.printLottos(lottos);
     }
 
     public int readValidAmount() {
